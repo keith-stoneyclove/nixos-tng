@@ -43,5 +43,17 @@
         ./apps/tailscale
       ];
     };
+    nixosConfigurations.skookum2 = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = { inherit inputs; };
+      modules = [
+        ./hosts/skookum2/configuration.nix
+        nvf.nixosModules.default
+        agenix.nixosModules.default
+        ./apps/vim
+        ./apps/flakes
+        ./apps/tailscale
+      ];
+    };
   };
 }
