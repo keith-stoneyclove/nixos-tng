@@ -59,6 +59,7 @@
         ./apps/vim
         ./apps/flakes
         ./apps/tailscale
+        ./modules/desktop_env/kde
 #        ./modules/home-manager
       ];
     };
