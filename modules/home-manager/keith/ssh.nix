@@ -1,8 +1,6 @@
 { config, pkgs, ... }:
 
 {
-  # Set this to the version of Home Manager you initially installed (e.g., "23.11", "24.05", "24.11", or "25.05")
-  home.stateVersion = "26.05";
 
   programs.ssh = {
     enable = true;
@@ -46,27 +44,4 @@
     '';
   };
 
-    programs.git = {
-    enable = true;
-    
-    # Replace these with your actual details
-    userName = "keith";
-    userEmail = "keith@stoneyclove.net"; 
-
-    # Tells Git to automatically sign every single commit you make
-    signing = {
-      key = "~/.ssh/id_ed25519_yubikey_main.pub"; # Points to your primary public key stub
-      signByDefault = true;
-    };
-
-    # The magic ingredient: switches the signing engine from GPG to SSH
-    extraConfig = {
-      gpg = {
-        format = "ssh";
-      };
-      
-      # Optional: Explicitly tell git where to find your ssh-keygen if needed
-      # gpg.ssh.program = "${pkgs.openssh}/bin/ssh-keygen";
-    };
-  };
 }

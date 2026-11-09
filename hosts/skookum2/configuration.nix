@@ -132,6 +132,9 @@
   # Load the ZFS module in the initrd stage
   boot.supportedFilesystems = [ "zfs" ];
 
+  # This can go away after 26.11?
+  boot.zfs.forceImportRoot = false;
+
   fileSystems."/persist".neededForBoot = true;
   fileSystems."/nix".neededForBoot = true;
 

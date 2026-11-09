@@ -1,0 +1,29 @@
+{ config, pkgs, ... }:
+
+{
+  programs.git = {
+    enable = true;
+    
+    settings = {
+      # Replace these with your actual details
+      user.name = "keith";
+      user.email = "keith@stoneyclove.net"; 
+    };
+
+    # Tells Git to automatically sign every single commit you make
+    signing = {
+      key = "~/.ssh/id_ed25519_yubikey_main.pub"; # Points to your primary public key stub
+      signByDefault = true;
+    };
+
+    # Switches the signing engine from GPG to SSH
+    extraConfig = {
+      gpg = {
+        format = "ssh";
+      };
+      
+      # Optional: Explicitly tell git where to find your ssh-keygen if needed
+      # gpg.ssh.program = "${pkgs.openssh}/bin/ssh-keygen";
+    };
+  };
+}

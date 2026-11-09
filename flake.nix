@@ -54,11 +54,12 @@
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
-          home-manager.users.keith = import ./home.nix;
+          home-manager.users.keith = import ./modules/home-manager/keith;
         }
         ./apps/vim
         ./apps/flakes
         ./apps/tailscale
+#        ./modules/home-manager
       ];
     };
   };
