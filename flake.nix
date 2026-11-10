@@ -60,6 +60,8 @@
         ./apps/flakes
         ./apps/tailscale
         ./modules/desktop_env/kde
+        ./modules/scanner.nix
+        ./modules/printer.nix
 #        ./modules/home-manager
       ];
     };
