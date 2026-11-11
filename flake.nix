@@ -1,33 +1,36 @@
 {
   description = "My flake for my computers";
 
-  inputs = {
-    nixpkgs.url = "github:Nixos/nixpkgs/nixos-26.05";
-    flake-parts.url = "github:hercules-ci/flake-parts";
-    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
-    agenix.url = "github:ryantm/agenix";
-    home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    disko = {
-      url = "github:nix-community/disko";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    #nixvim.url = "github:nix-community/nixvim";
-    nvf = {
-      url = "github:notashelf/nvf";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    impermanence = {
-      url = "github:nix-community/impermanence";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    plasma-manager = {
-      url = "github:nix-community/plasma-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
+inputs = {
+  # --- Core Infrastructure ---
+  nixpkgs.url           = "github:Nixos/nixpkgs/nixos-26.05";
+  flake-parts.url       = "github:hercules-ci/flake-parts";
+
+  # --- System & Provisioning ---
+  nixos-hardware.url    = "github:NixOS/nixos-hardware/master";
+  disko.url             = "github:nix-community/disko";
+  disko.inputs.nixpkgs.follows = "nixpkgs";
+
+  # --- State, Storage & Secrets ---
+  impermanence.url      = "github:nix-community/impermanence";
+  impermanence.inputs.nixpkgs.follows = "nixpkgs";
+  
+  agenix.url            = "github:ryantm/agenix";
+  # agenix.inputs.nixpkgs.follows = "nixpkgs"; # Optional: add if you hit lock version mismatches
+
+  # --- User Profile & Environment ---
+  home-manager.url      = "github:nix-community/home-manager/release-26.05";
+  home-manager.inputs.nixpkgs.follows = "nixpkgs";
+
+  plasma-manager.url    = "github:nix-community/plasma-manager";
+  plasma-manager.inputs.nixpkgs.follows = "nixpkgs";
+
+  # --- Editor / Applications ---
+  nvf.url               = "github:notashelf/nvf";
+  nvf.inputs.nixpkgs.follows = "nixpkgs";
+
+  # nixvim.url          = "github:nix-community/nixvim";
+};
 
   outputs = { self, nixpkgs, nixos-hardware, agenix, home-manager, disko, nvf, impermanence, plasma-manager, ... } @inputs: {
 
