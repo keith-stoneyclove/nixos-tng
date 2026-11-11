@@ -36,6 +36,7 @@
 
      kontact
      kmail-account-wizard
+     kmail
 
      krdp
 

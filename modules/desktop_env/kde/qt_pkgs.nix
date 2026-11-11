@@ -18,6 +18,9 @@
      ctags
      dbus
 
+     protonmail-bridge-gui
+     ktailctl
+
   ];
 
 }
