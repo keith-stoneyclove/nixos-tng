@@ -8,7 +8,7 @@
 #    ./scanner.nix
     ./plasma_apps.nix
     ./qt_pkgs.nix
-#    ./bluetooth.nix
+    ../bluetooth.nix
   ];
 
   # Enable the X11 windowing system.
