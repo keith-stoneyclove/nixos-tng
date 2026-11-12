@@ -5,8 +5,6 @@
 
      audacious
      kdePackages.falkon
-     libreoffice-qt6
-
      kdiff3
 
      # Hardware/System Utilities
