@@ -6,6 +6,9 @@ inputs = {
   nixpkgs.url           = "github:Nixos/nixpkgs/nixos-26.05";
   flake-parts.url       = "github:hercules-ci/flake-parts";
 
+  # --- Flatpak ----------------
+  nix-flatpak.url       = "github:gmodena/nix-flatpak/?ref=latest";
+
   # --- System & Provisioning ---
   nixos-hardware.url    = "github:NixOS/nixos-hardware/master";
   disko.url             = "github:nix-community/disko";
@@ -32,7 +35,7 @@ inputs = {
   # nixvim.url          = "github:nix-community/nixvim";
 };
 
-  outputs = { self, nixpkgs, nixos-hardware, agenix, home-manager, disko, nvf, impermanence, plasma-manager, ... } @inputs: {
+  outputs = { self, nixpkgs, nix-flatpak, nixos-hardware, agenix, home-manager, disko, nvf, impermanence, plasma-manager, ... } @inputs: {
 
     nixosConfigurations.nixos-vm = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
@@ -51,6 +54,7 @@ inputs = {
       specialArgs = { inherit inputs; };
       modules = [
         ./hosts/skookum2/configuration.nix
+        nix-flatpak.nixosModules.nix-flatpak
         nvf.nixosModules.default
         agenix.nixosModules.default
         home-manager.nixosModules.home-manager
