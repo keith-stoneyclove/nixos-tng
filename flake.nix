@@ -66,6 +66,7 @@ inputs = {
         ./apps/gaming
         ./apps/libreoffice
         ./apps/flatpak
+        ./apps/security
         #./apps/virtualbox
         ./modules/desktop_env/kde
         ./modules/scanner.nix
