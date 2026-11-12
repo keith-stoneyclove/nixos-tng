@@ -62,6 +62,11 @@ inputs = {
         ./apps/vim
         ./apps/flakes
         ./apps/tailscale
+        ./apps/syncing
+        ./apps/gaming
+        ./apps/libreoffice
+        ./apps/flatpak
+        #./apps/virtualbox
         ./modules/desktop_env/kde
         ./modules/scanner.nix
         ./modules/printer.nix
