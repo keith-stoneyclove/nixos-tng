@@ -28,7 +28,7 @@
         HostName = "github.com";
         User = "git";
         IdentityFile = [
-          "~/.ssh/id_ed25519_sk_git-signing"
+          "~/.ssh/id_ed25519_sk_prime-ssh"
         ];
         IdentitiesOnly = "yes";
       };
@@ -42,7 +42,7 @@
       
       if [ ! -f "$SSH_DIR/id_ed25519_yubikey_main" ]; then
         echo -e "\n\033[1;33m⚠️ [YubiKey Provisioning Warning]\033[0m"
-        echo "Hardware key pointer 'id_ed25519_yubikey_main' was not found in $SSH_DIR."
+        echo "Hardware key pointer 'id_ed25519_sk_prime-ssh' was not found in $SSH_DIR."
         echo "To pull your keys onto this machine, plug in your main YubiKey and run:"
         echo "  ssh-keygen -K"
         echo "Then rename the generated files to match your Nix configuration file naming."

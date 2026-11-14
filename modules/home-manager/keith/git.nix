@@ -12,7 +12,7 @@
 
     # Tells Git to automatically sign every single commit you make
     signing = {
-      key = "~/.ssh/id_ed25519_yubikey_main.pub"; # Points to your primary public key stub
+      key = "~/.ssh/id_ed25519_sk_git-signing.pub"; # Points to your primary public key stub
       signByDefault = true;
     };
 
