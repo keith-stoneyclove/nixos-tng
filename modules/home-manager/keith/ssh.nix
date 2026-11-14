@@ -10,19 +10,25 @@
       "*" = {
         # Raw SSH options are declared as they appear in a regular config file
         IdentityFile = [
-          "~/.ssh/id_ed25519_yubikey_main"
-          "~/.ssh/id_ed25519_yubikey_backup"
+          "~/.ssh/id_ed25519_sk_prime-ssh"
+          "~/.ssh/id_ed25519_sk_backup-ssh"
         ];
         IdentitiesOnly = "yes";
         AddKeysToAgent = "yes";
       };
+#      "oreo" = {
+#        IdentityFile = [
+#          "~/.ssh/id_ed25519"
+#        ];
+#        IdentitiesOnly = "yes";
+#        AddKeysToAgent = "yes";
+#      };
 
       "github.com" = {
         HostName = "github.com";
         User = "git";
         IdentityFile = [
-          "~/.ssh/id_ed25519_yubikey_main"
-          "~/.ssh/id_ed25519_yubikey_backup"
+          "~/.ssh/id_ed25519_sk_git-signing"
         ];
         IdentitiesOnly = "yes";
       };
