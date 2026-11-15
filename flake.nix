@@ -59,6 +59,9 @@ inputs = {
         nix-flatpak.nixosModules.nix-flatpak
         nvf.nixosModules.default
         agenix.nixosModules.default
+          { 
+            environment.systemPackages = [ agenix.packages.x86_64-linux.default ];
+          }
         sops-nix.nixosModules.sops
         home-manager.nixosModules.home-manager
         {
