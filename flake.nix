@@ -20,6 +20,8 @@ inputs = {
   
   agenix.url            = "github:ryantm/agenix";
   # agenix.inputs.nixpkgs.follows = "nixpkgs"; # Optional: add if you hit lock version mismatches
+  sops-nix.url          = "github:Mic92/sops-nix";
+  sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
   # --- User Profile & Environment ---
   home-manager.url      = "github:nix-community/home-manager/release-26.05";
@@ -35,7 +37,7 @@ inputs = {
   # nixvim.url          = "github:nix-community/nixvim";
 };
 
-  outputs = { self, nixpkgs, nix-flatpak, nixos-hardware, agenix, home-manager, disko, nvf, impermanence, plasma-manager, ... } @inputs: {
+  outputs = { self, nixpkgs, nix-flatpak, nixos-hardware, agenix, sops-nix, home-manager, disko, nvf, impermanence, plasma-manager, ... } @inputs: {
 
     nixosConfigurations.nixos-vm = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
@@ -57,6 +59,7 @@ inputs = {
         nix-flatpak.nixosModules.nix-flatpak
         nvf.nixosModules.default
         agenix.nixosModules.default
+        sops-nix.nixosModules.sops
         home-manager.nixosModules.home-manager
         {
           home-manager.useGlobalPkgs = true;
@@ -64,6 +67,7 @@ inputs = {
           home-manager.users.keith = import ./modules/home-manager/keith;
         }
         ./apps/vim
+        ./apps/ssh
         ./apps/flakes
         ./apps/tailscale
         ./apps/syncing
@@ -76,6 +80,19 @@ inputs = {
         ./modules/scanner.nix
         ./modules/printer.nix
 #        ./modules/home-manager
+      ];
+    };
+    nixosConfigurations.oreo = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = { inherit inputs; };
+      modules = [
+        ./hosts/oreo/configuration.nix
+        nvf.nixosModules.default
+        agenix.nixosModules.default
+        sops-nix.nixosModules.sops
+        ./apps/vim
+        ./apps/flakes
+        ./apps/tailscale
       ];
     };
   };
