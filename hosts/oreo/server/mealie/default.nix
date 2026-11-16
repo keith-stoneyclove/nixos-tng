@@ -1,6 +1,9 @@
 { config, lib, pkgs, ... }:
 
 {
+  imports = [
+    ./proxy.nix
+  ];
 #  environment.systemPackages = [ pkgs.mealie ];
 
   age.secrets.mealie_credentialsFile = {
@@ -20,21 +23,6 @@
     credentialsFile = config.age.secrets.mealie_credentialsFile.path;
     settings = {
       ALLOW_SIGNUP = "true";
-    };
-  };
-
-  services.nginx = {
-    enable = true;
-    virtualHosts = {
-      "food.stoneyclove.net" = {
-        forceSSL = true;
-        enableACME = true;
-        acmeRoot = null;
-        locations."/" = {
-          proxyPass = "http://localhost:9610";
-          proxyWebsockets = true;
-        };
-      };
     };
   };
 }
