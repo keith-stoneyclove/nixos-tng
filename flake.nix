@@ -63,15 +63,16 @@ inputs = {
             environment.systemPackages = [ agenix.packages.x86_64-linux.default ];
           }
         sops-nix.nixosModules.sops
+        ./modules/users/keith
         home-manager.nixosModules.home-manager
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
-          home-manager.users.keith = import ./modules/home-manager/keith;
+          home-manager.users.keith = import ./modules/users/keith/home-manager;
         }
         ./apps/vim
         ./apps/ssh
-        ./apps/flakes
+        ./apps/flakes-enable
         ./apps/tailscale
         ./apps/syncing
         ./apps/gaming
