@@ -82,6 +82,7 @@ inputs = {
         ./modules/desktop_env/kde
         ./modules/scanner.nix
         ./modules/printer.nix
+        ./modules/virtualbox
 #        ./modules/home-manager
       ];
     };
