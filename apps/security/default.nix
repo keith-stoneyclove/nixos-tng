@@ -1,8 +1,11 @@
 { config, lib, pkgs, ... }:
 
 {
-  environment.systemPackages = [
-    pkgs.pcsclite
+  environment.systemPackages = with pkgs; [
+    pcsclite
+    gnupg
+    kdePackages.kleopatra
+    opensc
   ];
 
   services.pcscd.enable = true;
