@@ -99,7 +99,7 @@
           ./modules/scanner.nix
           ./modules/printer.nix
           ./modules/virtualbox
-          #        ./modules/home-manager
+          #./modules/home-manager
         ];
       };
       nixosConfigurations.oreo = nixpkgs.lib.nixosSystem {
