@@ -1,104 +1,119 @@
 {
   description = "My flake for my computers";
 
-inputs = {
-  # --- Core Infrastructure ---
-  nixpkgs.url           = "github:Nixos/nixpkgs/nixos-26.05";
-  flake-parts.url       = "github:hercules-ci/flake-parts";
+  inputs = {
+    # --- Core Infrastructure ---
+    nixpkgs.url = "github:Nixos/nixpkgs/nixos-26.05";
+    flake-parts.url = "github:hercules-ci/flake-parts";
 
-  # --- Flatpak ----------------
-  nix-flatpak.url       = "github:gmodena/nix-flatpak/?ref=latest";
+    # --- Flatpak ----------------
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 
-  # --- System & Provisioning ---
-  nixos-hardware.url    = "github:NixOS/nixos-hardware/master";
-  disko.url             = "github:nix-community/disko";
-  disko.inputs.nixpkgs.follows = "nixpkgs";
+    # --- System & Provisioning ---
+    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+    disko.url = "github:nix-community/disko";
+    disko.inputs.nixpkgs.follows = "nixpkgs";
 
-  # --- State, Storage & Secrets ---
-  impermanence.url      = "github:nix-community/impermanence";
-  impermanence.inputs.nixpkgs.follows = "nixpkgs";
-  
-  agenix.url            = "github:ryantm/agenix";
-  # agenix.inputs.nixpkgs.follows = "nixpkgs"; # Optional: add if you hit lock version mismatches
-  sops-nix.url          = "github:Mic92/sops-nix";
-  sops-nix.inputs.nixpkgs.follows = "nixpkgs";
+    # --- State, Storage & Secrets ---
+    impermanence.url = "github:nix-community/impermanence";
+    impermanence.inputs.nixpkgs.follows = "nixpkgs";
 
-  # --- User Profile & Environment ---
-  home-manager.url      = "github:nix-community/home-manager/release-26.05";
-  home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    agenix.url = "github:ryantm/agenix";
+    # agenix.inputs.nixpkgs.follows = "nixpkgs"; # Optional: add if you hit lock version mismatches
+    sops-nix.url = "github:Mic92/sops-nix";
+    sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
-  plasma-manager.url    = "github:nix-community/plasma-manager";
-  plasma-manager.inputs.nixpkgs.follows = "nixpkgs";
+    # --- User Profile & Environment ---
+    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-  # --- Editor / Applications ---
-  nvf.url               = "github:notashelf/nvf";
-  nvf.inputs.nixpkgs.follows = "nixpkgs";
+    plasma-manager.url = "github:nix-community/plasma-manager";
+    plasma-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-  # nixvim.url          = "github:nix-community/nixvim";
-};
+    # --- Editor / Applications ---
+    nvf.url = "github:notashelf/nvf";
+    nvf.inputs.nixpkgs.follows = "nixpkgs";
 
-  outputs = { self, nixpkgs, nix-flatpak, nixos-hardware, agenix, sops-nix, home-manager, disko, nvf, impermanence, plasma-manager, ... } @inputs: {
+    # nixvim.url          = "github:nix-community/nixvim";
+  };
 
-    nixosConfigurations.nixos-vm = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
-      modules = [
-        ./hosts/nixos-vm/configuration.nix
-        nvf.nixosModules.default
-        agenix.nixosModules.default
-        ./apps/vim
-        ./apps/flakes
-        ./apps/tailscale
-      ];
-    };
-    nixosConfigurations.skookum2 = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
-      modules = [
-        ./hosts/skookum2/configuration.nix
-        nix-flatpak.nixosModules.nix-flatpak
-        nvf.nixosModules.default
-        agenix.nixosModules.default
-          { 
+  outputs =
+    {
+      self,
+      nixpkgs,
+      nix-flatpak,
+      nixos-hardware,
+      agenix,
+      sops-nix,
+      home-manager,
+      disko,
+      nvf,
+      impermanence,
+      plasma-manager,
+      ...
+    }@inputs:
+    {
+
+      nixosConfigurations.nixos-vm = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./hosts/nixos-vm/configuration.nix
+          nvf.nixosModules.default
+          agenix.nixosModules.default
+          ./apps/vim
+          ./apps/flakes
+          ./apps/tailscale
+        ];
+      };
+      nixosConfigurations.skookum2 = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./hosts/skookum2/configuration.nix
+          nix-flatpak.nixosModules.nix-flatpak
+          nvf.nixosModules.default
+          agenix.nixosModules.default
+          {
             environment.systemPackages = [ agenix.packages.x86_64-linux.default ];
           }
-        sops-nix.nixosModules.sops
-        ./modules/users/keith
-        home-manager.nixosModules.home-manager
-        {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.users.keith = import ./modules/users/keith/home-manager;
-        }
-        ./apps/vim
-        ./apps/ssh
-        ./apps/flakes-enable
-        ./apps/tailscale
-        ./apps/syncing
-        ./apps/gaming
-        ./apps/libreoffice
-        ./apps/flatpak
-        ./apps/security
-        #./apps/virtualbox
-        ./modules/desktop_env/kde
-        ./modules/scanner.nix
-        ./modules/printer.nix
-        ./modules/virtualbox
-#        ./modules/home-manager
-      ];
+          sops-nix.nixosModules.sops
+          ./modules/users/keith
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.users.keith = import ./modules/users/keith/home-manager;
+          }
+          ./apps/vim
+          ./apps/ssh
+          ./apps/flakes-enable
+          ./apps/tailscale
+          ./apps/syncing
+          ./apps/gaming
+          ./apps/libreoffice
+          ./apps/flatpak
+          ./apps/security
+          #./apps/virtualbox
+          ./modules/desktop_env/kde
+          ./modules/scanner.nix
+          ./modules/printer.nix
+          ./modules/virtualbox
+          #        ./modules/home-manager
+        ];
+      };
+      nixosConfigurations.oreo = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./hosts/oreo/configuration.nix
+          nvf.nixosModules.default
+          agenix.nixosModules.default
+          sops-nix.nixosModules.sops
+          ./apps/vim
+          ./apps/flakes
+          ./apps/tailscale
+        ];
+      };
     };
-    nixosConfigurations.oreo = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
-      modules = [
-        ./hosts/oreo/configuration.nix
-        nvf.nixosModules.default
-        agenix.nixosModules.default
-        sops-nix.nixosModules.sops
-        ./apps/vim
-        ./apps/flakes
-        ./apps/tailscale
-      ];
-    };
-  };
 }
