@@ -1,4 +1,9 @@
-{ config, pkgs, ...}:
+{
+  inputs,
+  config,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
@@ -6,20 +11,33 @@
     ./ssh-keys.nix
     ./packages.nix
   ];
-#
-#  age.secrets.keith_password = {
-#    file = ../../secrets/users/keith.password.age;
-#  };
+
+  users.mutableUsers = false;
+
+  sops.secrets."keith/hash_pw" = {
+    sopsFile = "${inputs.self}/modules/users/secrets/secrets.yaml";
+    neededForUsers = true;
+  };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.keith = {
     isNormalUser = true;
     description = "Keith R Johnson";
-    hashedPassword = "$y$j9T$sTtCPRjSSdeA0FLW6SkXC1$Q7qaIoSn0RtUTyv8IJaCepUc.hDZQSenvjFwSx51.x8";
-
-#    hashedPasswordFile = config.age.secrets.keith_password.path;
-    extraGroups = [ "networkmanager" "video" "wheel" "tty" "dialout" "kvm" "scanner" "jellyfin" "deluge" "input" "libvirtd" "incus-admin" ];
+    hashedPasswordFile = config.sops.secrets."keith/hash_pw".path;
+    extraGroups = [
+      "networkmanager"
+      "video"
+      "wheel"
+      "tty"
+      "dialout"
+      "kvm"
+      "scanner"
+      "jellyfin"
+      "deluge"
+      "input"
+      "libvirtd"
+      "incus-admin"
+    ];
   };
-  
 
 }
