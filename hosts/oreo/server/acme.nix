@@ -1,11 +1,23 @@
 {
+  inputs,
   config,
   lib,
   pkgs,
   ...
 }:
 
+let
+  sopsFilePath = "${inputs.self}/hosts/oreo/secrets/secrets.yaml";
+in
 {
+  sops.secrets = {
+    "cloudflare/api_email".sopsFile = sopsFilePath;
+    "cloudflare/environmentFile" = {
+      sopsFile = sopsFilePath;
+      users = "acme";
+      group = "acme";
+    };
+  };
 
   age.secrets.cloudflareAPIToken = {
     file = ../../../secrets/cloudflareAPIToken.age;
@@ -16,13 +28,13 @@
   security.acme = {
     acceptTerms = true;
     defaults = {
-      email = "drall.kj@gmail.com";
+      email = config.sops.secrets."cloudflare/api_email".path;
       dnsProvider = "cloudflare";
-      environmentFile = config.age.secrets.cloudflareAPIToken.path;
+      #environmentFile = config.age.secrets.cloudflareAPIToken.path;
+      environmentFile = config.sops.secrets."cloudflare/environmentFile".path;
       dnsPropagationCheck = true;
       # Comment this line out once testing is complete.
       #server = "https://acme-staging-v02.api.letsencrypt.org/directory";
     };
-  };
   };
 }
