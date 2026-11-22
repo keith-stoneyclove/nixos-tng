@@ -1,17 +1,20 @@
 # Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   imports = [
     # Include the results of the hardware scan.
     inputs.nvf.nixosModules.default
     ./hardware-configuration.nix
-    ../../modules/experimental.nix
-    ../../modules/ssh.nix
-    ../../packages/global_terminal_pkgs.nix
-    ../../packages/global_server_pkgs.nix
+    #../../packages/global_terminal_pkgs.nix
+    #../../packages/global_server_pkgs.nix
     ../../modules/locale.nix
     ../../modules/users/keith.nix
 
@@ -38,7 +41,6 @@
       vim.languages.nix.lsp.enable = true;
     };
   };
-
 
   networking.hostName = "oreo"; # Define your hostname.
 

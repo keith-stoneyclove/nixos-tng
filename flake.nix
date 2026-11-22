@@ -62,7 +62,7 @@
           nvf.nixosModules.default
           agenix.nixosModules.default
           ./apps/vim
-          ./apps/flakes
+          ./apps/flakes-enable
           ./apps/tailscale
         ];
       };
@@ -109,10 +109,23 @@
           ./hosts/oreo/configuration.nix
           nvf.nixosModules.default
           agenix.nixosModules.default
+          {
+            environment.systemPackages = [ agenix.packages.x86_64-linux.default ];
+          }
           sops-nix.nixosModules.sops
+          ./modules/users/keith
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.users.keith = import ./modules/users/keith/home-manager;
+          }
           ./apps/vim
-          ./apps/flakes
+          ./apps/ssh
+          ./apps/flakes-enable
           ./apps/tailscale
+          ./app/security
+          ./modules/incus
         ];
       };
     };
