@@ -2,14 +2,19 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      ./keith.nix
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+    #./keith.nix
+  ];
 
   nixpkgs.config.allowUnfree = true;
 
@@ -134,8 +139,8 @@
   boot.initrd.systemd.services.rollback-root = {
     description = "Wipe ZFS root by rolling back to pristine blank snapshot";
     wantedBy = [ "initrd.target" ];
-    after = [ 
-      "zfs-import-zroot.service" 
+    after = [
+      "zfs-import-zroot.service"
       "zfs-load-key-zroot.service" # Ensure keys are loaded before rollback
     ];
     before = [ "sysroot.mount" ];
@@ -148,15 +153,14 @@
     };
   };
 
-  sops = {
-    defaultSopsFile = ../../secrets/secrets.yaml;
-    defaultSopsFormat = "yaml";
+  #  sops = {
+  #  defaultSopsFile = ../../secrets/secrets.yaml;
+  #  defaultSopsFormat = "yaml";
 
-    age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+  #  age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
 
-    secrets = {
-      api_key = {};
-    };
-  };
+  #  secrets = {
+  #    api_key = { };
+  #  };
+  #};
 }
-
