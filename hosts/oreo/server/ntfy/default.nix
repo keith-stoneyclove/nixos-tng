@@ -21,13 +21,13 @@ in
     };
   };
 
-  age.secrets.ntfyEnv = {
-    file = ../../../secrets/ntfy/env.age;
-  };
+  #  age.secrets.ntfyEnv = {
+  #file = ../../../secrets/ntfy/env.age;
+  #};
 
   services.ntfy-sh = {
     enable = true;
-    environmentFile = config.sopssecrets.ntfy.path;
+    environmentFile = config.sops.secrets.ntfy.path;
     settings.base-url = "https://ntfy.stoneclove.net";
     #    settings = {
     #      enable-login = true;

@@ -9,7 +9,7 @@
 
   imports = [
     ./proxy.nix
-  ]
+  ];
 
   environment.systemPackages = with pkgs; [
     # Virtualization packages
@@ -30,7 +30,7 @@
 
     # Create bridge interface with NixOS
     bridges.br0 = {
-      interfaces = [ "eno1" ];  # Your ethernet interface
+      interfaces = [ "eno1" ]; # Your ethernet interface
     };
 
     # Configure bridge with DHCP
@@ -38,7 +38,6 @@
       useDHCP = true;
     };
   };
-
 
   virtualisation = {
     incus = {
@@ -87,7 +86,7 @@
 
     # Also enable libvirtd for virt-manager
     libvirtd = {
-      enable = true; 
+      enable = true;
       qemu = {
         package = pkgs.qemu_kvm;
         #ovmf.enable = true;

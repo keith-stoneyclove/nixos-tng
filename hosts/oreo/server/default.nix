@@ -17,6 +17,7 @@
     ./n8n
     ./dashy
     ./ollama
+    ./incus
     # ./next.nix
     # ./n8n
     # ./postgresql

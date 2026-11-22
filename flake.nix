@@ -94,6 +94,10 @@
           ./apps/libreoffice
           ./apps/flatpak
           ./apps/security
+          ./apps/zip
+          ./apps/tree
+          ./apps/zip
+          ./apps/cad
           #./apps/virtualbox
           ./modules/desktop_env/kde
           ./modules/scanner.nix
@@ -107,7 +111,7 @@
         specialArgs = { inherit inputs; };
         modules = [
           ./hosts/oreo/configuration.nix
-          nvf.nixosModules.default
+          #nvf.nixosModules.default
           agenix.nixosModules.default
           {
             environment.systemPackages = [ agenix.packages.x86_64-linux.default ];
@@ -124,8 +128,7 @@
           ./apps/ssh
           ./apps/flakes-enable
           ./apps/tailscale
-          ./app/security
-          ./modules/incus
+          ./apps/security
         ];
       };
     };

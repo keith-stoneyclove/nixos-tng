@@ -14,7 +14,7 @@ in
     "cloudflare/api_email".sopsFile = sopsFilePath;
     "cloudflare/environmentFile" = {
       sopsFile = sopsFilePath;
-      users = "acme";
+      owner = "acme";
       group = "acme";
     };
   };

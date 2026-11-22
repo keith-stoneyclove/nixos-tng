@@ -4,7 +4,7 @@
 }:
 
 {
-  environment.systemPaackages = with pkgs; [
+  environment.systemPackages = with pkgs; [
     librecad
     # need logic to pick gtk version if using gtk base desktop
     freecad-qt6

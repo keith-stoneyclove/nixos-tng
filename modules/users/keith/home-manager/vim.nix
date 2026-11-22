@@ -1,8 +1,8 @@
 { config, pkgs, ... }:
 
 {
-  home.sessionVariables = {
-    EDITOR = "nvim";
-    VISUAL = "nvim";
-  };
+  #  home.sessionVariables = {
+  #  EDITOR = "nvim";
+  #  VISUAL = "nvim";
+  #};
 }

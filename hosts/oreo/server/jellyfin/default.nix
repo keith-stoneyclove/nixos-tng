@@ -1,8 +1,13 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
-  imports = [ 
-    ../../../modules/users/990-jellyfin.nix
+  imports = [
+    #    ../../../modules/users/990-jellyfin.nix
     ./proxy.nix
   ];
 

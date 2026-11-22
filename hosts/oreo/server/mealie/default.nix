@@ -16,7 +16,7 @@ in
   ];
   #  environment.systemPackages = [ pkgs.mealie ];
 
-  sops.secrets."mealie/credntials".sopsFilePath = sopsFilePath;
+  sops.secrets."mealie/credentials".sopsFile = sopsFilePath;
 
   #age.secrets.mealie_credentialsFile = {
   #  file = ../../../secrets/mealie/credentialsFile.age;

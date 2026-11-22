@@ -3,11 +3,14 @@
 {
   programs.git = {
     enable = true;
-    
+
     settings = {
       # Replace these with your actual details
       user.name = "keith";
-      user.email = "keith@stoneyclove.net"; 
+      user.email = "keith@stoneyclove.net";
+      gpg = {
+        format = "ssh";
+      };
     };
 
     # Tells Git to automatically sign every single commit you make
@@ -17,13 +20,13 @@
     };
 
     # Switches the signing engine from GPG to SSH
-    extraConfig = {
-      gpg = {
-        format = "ssh";
-      };
-      
-      # Optional: Explicitly tell git where to find your ssh-keygen if needed
-      # gpg.ssh.program = "${pkgs.openssh}/bin/ssh-keygen";
-    };
+    #extraConfig = {
+    #  gpg = {
+    #    format = "ssh";
+    #  };
+
+    # Optional: Explicitly tell git where to find your ssh-keygen if needed
+    # gpg.ssh.program = "${pkgs.openssh}/bin/ssh-keygen";
+    # };
   };
 }

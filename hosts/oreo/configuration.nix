@@ -15,32 +15,20 @@
     ./hardware-configuration.nix
     #../../packages/global_terminal_pkgs.nix
     #../../packages/global_server_pkgs.nix
-    ../../modules/locale.nix
-    ../../modules/users/keith.nix
+    "${inputs.self}/modules/locale.nix"
+    #    ../../modules/users/keith.nix
 
-    ../../modules/graphics/intel.nix
+    #    ../../modules/graphics/intel.nix
 
-    ./server/acme.nix
+    ./server
     ./restic.nix
-    ../../modules/incus.nix
+    #    ../../modules/incus.nix
 
-    ../../modules/smart.nix
+    #    ../../modules/smart.nix
     #./pkgs/podman.nix
     #./server_pkgs/restic.nix
     #./server_pkgs/minetest.nix
   ];
-
-  programs.nvf = {
-    enable = true;
-    settings = {
-      vim.viAlias = false;
-      vim.vimAlias = true;
-      vim.lsp = {
-        enable = true;
-      };
-      vim.languages.nix.lsp.enable = true;
-    };
-  };
 
   networking.hostName = "oreo"; # Define your hostname.
 
