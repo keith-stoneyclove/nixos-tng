@@ -31,9 +31,9 @@
       "tty"
       "dialout"
       "kvm"
-      "scanner"
       "jellyfin"
       "deluge"
+      # might want to replace this
       "input"
       "libvirtd"
       "incus-admin"
