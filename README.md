@@ -1,4 +1,4 @@
-# nixos-tng
+# nixos-tng 🧑‍🚀
 
 My old nixos configurations became hard to manage. I had several computers I was managing. This pushed me into moving to flakes. I'm not a programmer... at least not a good one. I dable. I could see the benfits but I just couldn't make it work. 
 
