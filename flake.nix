@@ -30,11 +30,12 @@
     plasma-manager.url = "github:nix-community/plasma-manager";
     plasma-manager.inputs.nixpkgs.follows = "nixpkgs";
 
+    x-plymouth.url = "github:x-tech-laboratories/X-Plymouth";
+
     # --- Editor / Applications ---
     nvf.url = "github:notashelf/nvf";
     nvf.inputs.nixpkgs.follows = "nixpkgs";
 
-    # nixvim.url          = "github:nix-community/nixvim";
   };
 
   outputs =
@@ -50,6 +51,7 @@
       nvf,
       impermanence,
       plasma-manager,
+      x-plymouth,
       ...
     }@inputs:
     {
@@ -73,6 +75,7 @@
           ./hosts/skookum2/configuration.nix
           nix-flatpak.nixosModules.nix-flatpak
           nvf.nixosModules.default
+          x-plymouth.nixosModules.default
           agenix.nixosModules.default
           {
             environment.systemPackages = [ agenix.packages.x86_64-linux.default ];

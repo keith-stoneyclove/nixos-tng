@@ -24,6 +24,10 @@
 
   networking.hostName = "skookum2"; # Define your hostname.
 
+  x-plymouth = {
+    variant = "dark";
+  };
+
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
 
