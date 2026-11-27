@@ -138,7 +138,7 @@
           ./modules/users/liz
           ./apps/vim
           ./apps/ssh
-          ./app/flakes-enable
+          ./apps/flakes-enable
           ./apps/tailscale
           ./apps/libreoffice
           ./apps/flatpak

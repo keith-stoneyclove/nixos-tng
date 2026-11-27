@@ -12,7 +12,7 @@
 {
   imports = [
     # Include the results of the hardware scan.
-    ./hardware-configuration.nix
+    #    ./hardware-configuration.nix
   ];
 
   nixpkgs.config.allowUnfree = true;
@@ -126,3 +126,4 @@
 
   # This can go away after 26.11?
   boot.zfs.forceImportRoot = false;
+}

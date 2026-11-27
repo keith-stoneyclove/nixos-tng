@@ -127,7 +127,7 @@
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
   system.stateVersion = "26.05"; # Did you read the comment?
 
-  networking.hostId = "fee292de";
+  networking.hostId = "52d9050a";
 
   boot.initrd.systemd.enable = true;
 
