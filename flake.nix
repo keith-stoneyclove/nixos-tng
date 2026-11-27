@@ -56,7 +56,11 @@
     }@inputs:
     {
 
-      nixosConfigurations.nixos-vm = nixpkgs.lib.nixosSystem {
+      # === VM & Test environments ========
+
+      # --- Nix-vm
+
+      nixosConfigurations.nix-vm = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit inputs; };
         modules = [
@@ -68,6 +72,10 @@
           ./apps/tailscale
         ];
       };
+      # === Laptops ==============
+
+      # --- skookum2 -------------
+
       nixosConfigurations.skookum2 = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit inputs; };
@@ -96,12 +104,14 @@
           ./apps/gaming
           ./apps/libreoffice
           ./apps/flatpak
+          ./apps/flatpak/flatseal.nix
+          ./apps/flatpak/musa_cad.nix
+          ./apps/flatpak/yubico_authenicator.nix
           ./apps/security
           ./apps/zip
           ./apps/tree
           ./apps/zip
           ./apps/cad
-          #./apps/virtualbox
           ./modules/desktop_env/kde
           ./modules/scanner.nix
           ./modules/printer.nix
@@ -109,6 +119,40 @@
           #./modules/home-manager
         ];
       };
+
+      # --- hollowknight ---------
+      nixosConfigurations.hollowknight = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./hosts/hollowknight/configuration.nix
+          nix-flatpak.nixosModules.nix-flatpak
+          nvf.nixosModules.default
+          x-plymouth.nixosModules.default
+          agenix.nixosModules.default
+          {
+            environment.systemPackages = [ agenix.packages.x86_64-linux.default ];
+          }
+          sops-nix.nixosModules.sops
+          ./modules/users/keith
+          ./modules/users/liz
+          ./apps/vim
+          ./apps/ssh
+          ./app/flakes-enable
+          ./apps/tailscale
+          ./apps/libreoffice
+          ./apps/flatpak
+          ./apps/flatpak/flatseal.nix
+          ./modules/desktop_env/kde
+          ./modules/scanner.nix
+          ./modules/printer.nix
+        ];
+      };
+
+      ## === Servers =============
+
+      # --- Oreo -----------------
+
       nixosConfigurations.oreo = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit inputs; };
@@ -134,5 +178,6 @@
           ./apps/security
         ];
       };
+
     };
 }
