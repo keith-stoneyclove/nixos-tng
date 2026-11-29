@@ -127,12 +127,13 @@
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
   system.stateVersion = "26.05"; # Did you read the comment?
 
-  networking.hostId = "52d9050a";
+  networking.hostId = "fee292de";
 
   boot.initrd.systemd.enable = true;
 
   # Load the ZFS module in the initrd stage
   boot.supportedFilesystems = [ "zfs" ];
+  boot.zfs.extraPools = [ "zpool" ];
 
   # This can go away after 26.11?
   boot.zfs.forceImportRoot = false;
