@@ -37,7 +37,7 @@
     nvf.inputs.nixpkgs.follows = "nixpkgs";
 
     # My repositories
-    my-secret = {
+    my-secrets = {
       url = "git+ssh://git@github.com/keith-stoneyclove/nixos-tng-secrets.git";
       flake = true;
     };
@@ -57,7 +57,7 @@
       impermanence,
       plasma-manager,
       x-plymouth,
-      my-secret,
+      my-secrets,
       ...
     }@inputs:
     {

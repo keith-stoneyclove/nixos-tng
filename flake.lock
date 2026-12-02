@@ -171,7 +171,7 @@
         "type": "github"
       }
     },
-    "my-secret": {
+    "my-secrets": {
       "locked": {
         "lastModified": 1796172629,
         "narHash": "sha256-k2gz9PXnr+MK+GUFdMiUxYpph6TWIXxUVjLoWrADFVg=",
@@ -331,7 +331,7 @@
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "impermanence": "impermanence",
-        "my-secret": "my-secret",
+        "my-secrets": "my-secrets",
         "nix-flatpak": "nix-flatpak",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_3",

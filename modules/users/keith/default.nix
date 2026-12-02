@@ -15,7 +15,7 @@
   users.mutableUsers = false;
 
   sops.secrets."keith/hash_pw" = {
-    sopsFile = "${inputs.self}/modules/users/secrets/secrets.yaml";
+    sopsFile = "${inputs.my-secrets}/secrets/users.yaml";
     neededForUsers = true;
   };
 
