@@ -16,13 +16,13 @@
         IdentitiesOnly = "yes";
         AddKeysToAgent = "yes";
       };
-#      "oreo" = {
-#        IdentityFile = [
-#          "~/.ssh/id_ed25519"
-#        ];
-#        IdentitiesOnly = "yes";
-#        AddKeysToAgent = "yes";
-#      };
+      #      "oreo" = {
+      #        IdentityFile = [
+      #          "~/.ssh/id_ed25519"
+      #        ];
+      #        IdentitiesOnly = "yes";
+      #        AddKeysToAgent = "yes";
+      #      };
 
       "github.com" = {
         HostName = "github.com";
@@ -36,10 +36,10 @@
   };
 
   home.activation = {
-    checkYubikeyKeys = config.lib.dag.entryAfter ["writeBoundary"] ''
+    checkYubikeyKeys = config.lib.dag.entryAfter [ "writeBoundary" ] ''
       SSH_DIR="$HOME/.ssh"
       mkdir -p "$SSH_DIR"
-      
+
       if [ ! -f "$SSH_DIR/id_ed25519_yubikey_main" ]; then
         echo -e "\n\033[1;33m⚠️ [YubiKey Provisioning Warning]\033[0m"
         echo "Hardware key pointer 'id_ed25519_sk_prime-ssh' was not found in $SSH_DIR."

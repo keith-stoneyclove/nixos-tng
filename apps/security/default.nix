@@ -14,4 +14,6 @@
     kdePackages.kleopatra
     opensc
   ];
+
+  services.udev.packages = [ pkgs.yubikey-personalization ];
 }
