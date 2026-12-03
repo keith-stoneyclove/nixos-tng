@@ -11,6 +11,7 @@
 
     # --- System & Provisioning ---
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -18,10 +19,11 @@
     impermanence.url = "github:nix-community/impermanence";
     impermanence.inputs.nixpkgs.follows = "nixpkgs";
 
-    agenix.url = "github:ryantm/agenix";
-    # agenix.inputs.nixpkgs.follows = "nixpkgs"; # Optional: add if you hit lock version mismatches
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
+
+    git-hooks.url = "github:cachix/git-hooks.nix";
+    git-hooks.inputs.nixpkgs.follows = "nixpkgs";
 
     # --- User Profile & Environment ---
     home-manager.url = "github:nix-community/home-manager/release-26.05";
@@ -58,8 +60,16 @@
       plasma-manager,
       x-plymouth,
       my-secrets,
+      git-hooks,
       ...
     }@inputs:
+    let
+      supportedSystems = [
+        "x86_64-linux"
+        "aarch64-linux"
+      ];
+      forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
+    in
     {
 
       # === VM & Test environments ========
@@ -187,5 +197,31 @@
         ];
       };
 
+      # 2. Pre-commit checks (runs gitleaks on every commit)
+      checks = forAllSystems (system: {
+        pre-commit-check = git-hooks.lib.${system}.run {
+          src = ./.;
+          hooks = {
+            gitleaks.enable = true;
+            # Optional: uncomment to auto-format .nix files before committing
+            # nixfmt.enable = true;
+          };
+        };
+      });
+
+      # 3. DevShell that installs the Git hook automatically
+      devShells = forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+          preCommit = self.checks.${system}.pre-commit-check;
+        in
+        {
+          default = pkgs.mkShell {
+            inherit (preCommit) shellHook;
+            buildInputs = preCommit.enabledPackages;
+          };
+        }
+      );
     };
 }
