@@ -51,7 +51,6 @@
       nixpkgs,
       nix-flatpak,
       nixos-hardware,
-      agenix,
       sops-nix,
       home-manager,
       disko,
@@ -82,7 +81,6 @@
         modules = [
           ./hosts/nixos-vm/configuration.nix
           nvf.nixosModules.default
-          agenix.nixosModules.default
           ./apps/vim
           ./apps/flakes-enable
           ./apps/tailscale
@@ -100,10 +98,6 @@
           nix-flatpak.nixosModules.nix-flatpak
           nvf.nixosModules.default
           x-plymouth.nixosModules.default
-          agenix.nixosModules.default
-          {
-            environment.systemPackages = [ agenix.packages.x86_64-linux.default ];
-          }
           sops-nix.nixosModules.sops
           ./modules/users/keith
           home-manager.nixosModules.home-manager
@@ -124,23 +118,7 @@
           nix-flatpak.nixosModules.nix-flatpak
           nvf.nixosModules.default
           x-plymouth.nixosModules.default
-          agenix.nixosModules.default
-          {
-            environment.systemPackages = [ agenix.packages.x86_64-linux.default ];
-          }
           sops-nix.nixosModules.sops
-          ./modules/users/keith
-          ./modules/users/liz
-          ./apps/vim
-          ./apps/ssh
-          ./apps/flakes-enable
-          ./apps/tailscale
-          ./apps/libreoffice
-          ./apps/flatpak
-          ./apps/flatpak/flatseal.nix
-          ./modules/desktop_env/kde
-          ./modules/scanner.nix
-          ./modules/printer.nix
         ];
       };
 
@@ -154,10 +132,6 @@
         modules = [
           ./hosts/oreo/configuration.nix
           #nvf.nixosModules.default
-          agenix.nixosModules.default
-          {
-            environment.systemPackages = [ agenix.packages.x86_64-linux.default ];
-          }
           sops-nix.nixosModules.sops
           ./modules/users/keith
           home-manager.nixosModules.home-manager
