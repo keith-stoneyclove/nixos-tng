@@ -155,8 +155,6 @@
 
   networking.hostId = "fee292de";
 
-  boot.initrd.systemd.enable = true;
-
   # Load the ZFS module in the initrd stage
   boot.supportedFilesystems = [ "zfs" ];
   boot.zfs.extraPools = [ "zpool" ];
