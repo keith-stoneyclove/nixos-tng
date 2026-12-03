@@ -7,7 +7,9 @@
 }:
 
 let
-  sopsFilePath = "${inputs.self}/hosts/oreo/secrets/secrets.yaml";
+
+  sopsFilePath = "${inputs.my-secrets}/secrets/oreo.yaml";
+
 in
 {
   sops.secrets = {
