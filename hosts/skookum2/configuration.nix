@@ -20,6 +20,8 @@
     "${inputs.self}/modules/printer.nix"
     "${inputs.self}/modules/virt-manager"
 
+    "${inputs.self}/modules/users/keith"
+
     "${inputs.self}/apps/cad"
     "${inputs.self}/apps/fish"
     "${inputs.self}/apps/flakes-enable"

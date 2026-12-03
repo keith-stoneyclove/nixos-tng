@@ -99,7 +99,6 @@
           nvf.nixosModules.default
           x-plymouth.nixosModules.default
           sops-nix.nixosModules.sops
-          ./modules/users/keith
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
@@ -131,20 +130,13 @@
         specialArgs = { inherit inputs; };
         modules = [
           ./hosts/oreo/configuration.nix
-          #nvf.nixosModules.default
           sops-nix.nixosModules.sops
-          ./modules/users/keith
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.users.keith = import ./modules/users/keith/home-manager;
           }
-          ./apps/vim
-          ./apps/ssh
-          ./apps/flakes-enable
-          ./apps/tailscale
-          ./apps/security
         ];
       };
 

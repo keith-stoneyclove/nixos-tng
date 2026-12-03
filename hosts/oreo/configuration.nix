@@ -11,12 +11,23 @@
 {
   imports = [
     # Include the results of the hardware scan.
-    inputs.nvf.nixosModules.default
     ./hardware-configuration.nix
-    #../../packages/global_terminal_pkgs.nix
-    #../../packages/global_server_pkgs.nix
+
     "${inputs.self}/modules/locale.nix"
-    #    ../../modules/users/keith.nix
+    "${inputs.self}/modules/scanner.nix"
+    "${inputs.self}/modules/printer.nix"
+
+    "${inputs.self}/modules/users/keith"
+
+    "${inputs.self}/apps/security"
+    "${inputs.self}/apps/ssh"
+    "${inputs.self}/apps/fish"
+    "${inputs.self}/apps/flakes-enable"
+    "${inputs.self}/apps/tailscale"
+    "${inputs.self}/apps/tree"
+    "${inputs.self}/apps/vim"
+    "${inputs.self}/apps/git"
+    "${inputs.self}/apps/zip"
 
     #    ../../modules/graphics/intel.nix
 

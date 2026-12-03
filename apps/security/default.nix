@@ -11,7 +11,8 @@
     age
     pcsclite
     gnupg
-    kdePackages.kleopatra
+    # Do I really need this? Move to GUI Apps
+    #kdePackages.kleopatra
     opensc
   ];
 
