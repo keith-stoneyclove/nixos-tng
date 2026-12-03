@@ -112,29 +112,6 @@
             home-manager.useUserPackages = true;
             home-manager.users.keith = import ./modules/users/keith/home-manager;
           }
-          ./apps/vim
-          ./apps/ssh
-          ./apps/git
-          ./apps/flakes-enable
-          ./apps/tailscale
-          ./apps/syncing
-          ./apps/gaming
-          ./apps/libreoffice
-          ./apps/flatpak
-          ./apps/flatpak/flatseal.nix
-          ./apps/flatpak/musa_cad.nix
-          ./apps/flatpak/yubico_authenicator.nix
-          ./apps/security
-          ./apps/zip
-          ./apps/tree
-          ./apps/zip
-          ./apps/cad
-          ./modules/desktop_env/kde
-          ./modules/scanner.nix
-          ./modules/printer.nix
-          #./modules/virtualbox
-          ./modules/virt-manager
-          #./modules/home-manager
         ];
       };
 

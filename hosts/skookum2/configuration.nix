@@ -6,6 +6,7 @@
   config,
   lib,
   pkgs,
+  inputs,
   ...
 }:
 
@@ -13,7 +14,30 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
-    #./keith.nix
+
+    "${inputs.self}/modules/desktop_env/kde"
+    "${inputs.self}/modules/scanner.nix"
+    "${inputs.self}/modules/printer.nix"
+    "${inputs.self}/modules/virt-manager"
+
+    "${inputs.self}/apps/cad"
+    "${inputs.self}/apps/fish"
+    "${inputs.self}/apps/flakes-enable"
+    "${inputs.self}/apps/flatpak"
+    "${inputs.self}/apps/flatpak/flatseal.nix"
+    "${inputs.self}/apps/flatpak/musa_cad.nix"
+    "${inputs.self}/apps/flatpak/yubico_authenicator.nix"
+    "${inputs.self}/apps/gaming"
+    "${inputs.self}/apps/git"
+    "${inputs.self}/apps/libreoffice"
+    "${inputs.self}/apps/security"
+    "${inputs.self}/apps/ssh"
+    "${inputs.self}/apps/syncing"
+    "${inputs.self}/apps/tailscale"
+    "${inputs.self}/apps/tree"
+    "${inputs.self}/apps/vim"
+    "${inputs.self}/apps/zip"
+
   ];
 
   nixpkgs.config.allowUnfree = true;
