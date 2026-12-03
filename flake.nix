@@ -3,7 +3,7 @@
 
   inputs = {
     # --- Core Infrastructure ---
-    nixpkgs.url = "github:Nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:Nixos/nixpkgs/nixos-26.11";
     flake-parts.url = "github:hercules-ci/flake-parts";
 
     # --- Flatpak ----------------
@@ -26,7 +26,7 @@
     git-hooks.inputs.nixpkgs.follows = "nixpkgs";
 
     # --- User Profile & Environment ---
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     plasma-manager.url = "github:nix-community/plasma-manager";
