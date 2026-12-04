@@ -12,12 +12,12 @@
     ./calibre-web
     ./jellyfin
     ./mealie
-    ./stirling
+#    ./stirling
     ./ntfy
-    ./n8n
-    ./dashy
-    ./ollama
-    ./incus
+#    ./n8n
+#    ./dashy
+#    ./ollama
+#    ./incus
     # ./next.nix
     # ./n8n
     # ./postgresql

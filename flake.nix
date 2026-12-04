@@ -131,6 +131,7 @@
         modules = [
           ./hosts/oreo/configuration.nix
           sops-nix.nixosModules.sops
+          nvf.nixosModules.default
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;

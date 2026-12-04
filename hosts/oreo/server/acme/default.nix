@@ -21,11 +21,11 @@ in
     };
   };
 
-  age.secrets.cloudflareAPIToken = {
-    file = ../../../secrets/cloudflareAPIToken.age;
-    owner = "acme";
-    group = "acme";
-  };
+  #age.secrets.cloudflareAPIToken = {
+  #  file = ../../../secrets/cloudflareAPIToken.age;
+  #  owner = "acme";
+  #  group = "acme";
+  #};
 
   security.acme = {
     acceptTerms = true;
@@ -34,7 +34,7 @@ in
       dnsProvider = "cloudflare";
       #environmentFile = config.age.secrets.cloudflareAPIToken.path;
       environmentFile = config.sops.secrets."cloudflare/environmentFile".path;
-      dnsPropagationCheck = true;
+      #dnsPropagationCheck = true;
       # Comment this line out once testing is complete.
       #server = "https://acme-staging-v02.api.letsencrypt.org/directory";
     };

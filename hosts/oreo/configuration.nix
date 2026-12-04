@@ -32,7 +32,7 @@
     #    ../../modules/graphics/intel.nix
 
     ./server
-    ./restic.nix
+#    ./restic.nix
     #    ../../modules/incus.nix
 
     #    ../../modules/smart.nix
