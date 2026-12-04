@@ -19,6 +19,7 @@
     "${inputs.self}/modules/scanner.nix"
     "${inputs.self}/modules/printer.nix"
     "${inputs.self}/modules/virt-manager"
+    "${inputs.self}/modules/optimizer"
 
     "${inputs.self}/modules/users/keith"
 
