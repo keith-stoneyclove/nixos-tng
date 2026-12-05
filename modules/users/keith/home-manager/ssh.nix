@@ -1,41 +1,67 @@
-{ config, pkgs, ... }:
-
 {
+  config,
+  lib,
+  pkgs,
+  osConfig ? { },
+  ...
+}:
+
+let
+  # Safely reads the NixOS hostname (falls back to empty string if standalone)
+  hostName = osConfig.networking.hostName or "";
+  isSpecialHost = hostName == "skookum2";
+in
+{
+  services.ssh-agent.enable = true;
 
   programs.ssh = {
     enable = true;
+    enableDefaultConfig = false;
 
-    # The modern, future-proof configuration format
-    settings = {
-      "*" = {
-        # Raw SSH options are declared as they appear in a regular config file
-        IdentityFile = [
-          "~/.ssh/id_ed25519_sk_prime-ssh"
-          "~/.ssh/id_ed25519_sk_backup-ssh"
-        ];
-        IdentitiesOnly = "yes";
-        AddKeysToAgent = "yes";
-      };
-      #      "oreo" = {
-      #        IdentityFile = [
-      #          "~/.ssh/id_ed25519"
-      #        ];
-      #        IdentitiesOnly = "yes";
-      #        AddKeysToAgent = "yes";
-      #      };
+    settings = lib.mkMerge [
+      # 1. Settings ONLY for the specific hostname
+      (lib.mkIf isSpecialHost {
+        "*" = {
+          IdentityFile = [
+            "~/.ssh/id_ed25519_sk_prime-ssh"
+            "~/.ssh/id_ed25519_sk_backup-ssh"
+          ];
+          ForwardAgent = false;
+          AddKeysToAgent = "no";
+          #IdentitiesOnly = "yes";
+          HashKnownHosts = false;
+        };
 
-      "github.com" = {
-        HostName = "github.com";
-        User = "git";
-        IdentityFile = [
-          "~/.ssh/id_ed25519_sk_prime-ssh"
-        ];
-        IdentitiesOnly = "yes";
-      };
-    };
+        "github.com" = {
+          HostName = "github.com";
+          User = "git";
+          IdentityFile = [
+            "~/.ssh/id_ed25519_sk_prime-ssh"
+          ];
+          IdentitiesOnly = "yes";
+        };
+
+        "oreo" = {
+          HostName = "oreo";
+          User = "keith";
+          ForwardAgent = true;
+          AddKeysToAgent = true;
+        };
+      })
+
+      # 2. Short list of settings for ALL OTHER hosts
+      (lib.mkIf (!isSpecialHost) {
+        "*" = {
+          ForwardAgent = false;
+          AddKeysToAgent = "no";
+          HashKnownHosts = false;
+        };
+      })
+    ];
   };
 
-  home.activation = {
+  # Only run the YubiKey check on the special host
+  home.activation = lib.mkIf isSpecialHost {
     checkYubikeyKeys = config.lib.dag.entryAfter [ "writeBoundary" ] ''
       SSH_DIR="$HOME/.ssh"
       mkdir -p "$SSH_DIR"
@@ -49,5 +75,4 @@
       fi
     '';
   };
-
 }
