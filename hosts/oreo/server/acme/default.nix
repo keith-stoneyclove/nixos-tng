@@ -13,7 +13,11 @@ let
 in
 {
   sops.secrets = {
-    "cloudflare/api_email".sopsFile = sopsFilePath;
+    "cloudflare/api_email" = {
+      sopsFile = sopsFilePath;
+      owner = "acme";
+      group = "acme";
+    };
     "cloudflare/environmentFile" = {
       sopsFile = sopsFilePath;
       owner = "acme";
@@ -30,9 +34,9 @@ in
   security.acme = {
     acceptTerms = true;
     defaults = {
-      email = config.sops.secrets."cloudflare/api_email".path;
+      #email = config.sops.secrets."cloudflare/api_email".path;
+      email = "ssl@stoneyclove.net";
       dnsProvider = "cloudflare";
-      #environmentFile = config.age.secrets.cloudflareAPIToken.path;
       environmentFile = config.sops.secrets."cloudflare/environmentFile".path;
       #dnsPropagationCheck = true;
       # Comment this line out once testing is complete.
