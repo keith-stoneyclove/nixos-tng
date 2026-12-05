@@ -6,13 +6,38 @@
   config,
   lib,
   pkgs,
+  inputs,
   ...
 }:
 
 {
   imports = [
     # Include the results of the hardware scan.
-    #    ./hardware-configuration.nix
+    ./hardware-configuration.nix
+
+    "${inputs.self}/modules/desktop_env/kde"
+    "${inputs.self}/modules/scanner.nix"
+    "${inputs.self}/modules/printer.nix"
+    "${inputs.self}/modules/optimizer"
+    "${inputs.self}/modules/locale.nix"
+
+    "${inputs.self}/modules/users/keith"
+    "${inputs.self}/modules/users/liz"
+
+    "${inputs.self}/apps/fish"
+    "${inputs.self}/apps/flakes-enable"
+    "${inputs.self}/apps/flatpak"
+    "${inputs.self}/apps/flatpak/flatseal.nix"
+    "${inputs.self}/apps/flatpak/yubico_authenicator.nix"
+    "${inputs.self}/apps/gaming"
+    "${inputs.self}/apps/git"
+    "${inputs.self}/apps/libreoffice"
+    "${inputs.self}/apps/security"
+    "${inputs.self}/apps/ssh"
+    "${inputs.self}/apps/tailscale"
+    "${inputs.self}/apps/tree"
+    "${inputs.self}/apps/vim"
+    "${inputs.self}/apps/zip"
   ];
 
   nixpkgs.config.allowUnfree = true;
@@ -30,27 +55,12 @@
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
 
-  # Set your time zone.
-  time.timeZone = "America/New_York";
-
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
-
-  # Select internationalisation properties.
-  # i18n.defaultLocale = "en_US.UTF-8";
-  # console = {
-  #   font = "Lat2-Terminus16";
-  #   keyMap = "us";
   #   useXkbConfig = true; # use xkb.options in tty.
   # };
 
   # Configure keymap in X11
   # services.xserver.xkb.layout = "us";
   # services.xserver.xkb.options = "eurosign:e,caps:escape";
-
-  # Enable CUPS to print documents.
-  # services.printing.enable = true;
 
   # Enable sound.
   # services.pulseaudio.enable = true;
@@ -60,19 +70,16 @@
   #   pulse.enable = true;
   # };
 
-  # Enable touchpad support (enabled default in most desktopManager).
-  # services.libinput.enable = true;
-
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  # users.users.alice = {
-  #   isNormalUser = true;
-  #   extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
-  #   packages = with pkgs; [
-  #     tree
-  #   ];
-  # };
-
   programs.firefox.enable = true;
+
+  # List packages installed in system profile.
+  # You can use https://search.nixos.org/ to find more packages (and options).
+  environment.systemPackages = with pkgs; [
+    vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    wget
+    git
+    yubikey-manager
+  ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
@@ -81,11 +88,6 @@
   #   enable = true;
   #   enableSSHSupport = true;
   # };
-
-  # List services that you want to enable:
-
-  # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
@@ -115,16 +117,16 @@
   # and migrated your data accordingly.
   #
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
-  system.stateVersion = "26.05"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 
-  # Replace null_test with actual value
-  networking.hostId = "null_test";
+  #  sops = {
+  #  defaultSopsFile = ../../secrets/secrets.yaml;
+  #  defaultSopsFormat = "yaml";
 
-  boot.initrd.systemd.enable = true;
+  #  age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
 
-  # Load the ZFS module in the initrd stage
-  boot.supportedFilesystems = [ "zfs" ];
-
-  # This can go away after 26.11?
-  boot.zfs.forceImportRoot = false;
+  #  secrets = {
+  #    api_key = { };
+  #  };
+  #};
 }
