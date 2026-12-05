@@ -4,6 +4,8 @@
       main = {
         type = "disk";
         device = "/dev/nvme0n1";
+        # Testing only
+        imageSize = "20G";
         content = {
           type = "gpt";
           partitions = {
