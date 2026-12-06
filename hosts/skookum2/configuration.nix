@@ -22,6 +22,8 @@
     "${inputs.self}/modules/optimizer"
     "${inputs.self}/modules/locale.nix"
 
+    "${inputs.self}/modules/grahpene-os-installmode"
+
     "${inputs.self}/modules/users/keith"
 
     "${inputs.self}/apps/cad"

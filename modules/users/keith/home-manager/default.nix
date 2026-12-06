@@ -10,7 +10,7 @@
     ./ssh.nix
     # This isn't working
     #    ./vim.nix
-
+    ./syncthing.nix
   ];
 
 }
