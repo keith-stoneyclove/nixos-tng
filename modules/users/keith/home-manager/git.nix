@@ -10,9 +10,9 @@
       user.email = "keith@stoneyclove.net";
       # Might be able to delete after git version 3.0
       init.defaultBranch = "main";
-      gpg = {
-        format = "ssh";
-      };
+      #      gpg = {
+      #  format = "ssh";
+      #};
     };
 
     # Tells Git to automatically sign every single commit you make

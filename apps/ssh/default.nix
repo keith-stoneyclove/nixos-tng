@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   services.openssh = {
@@ -9,4 +14,10 @@
       PermitRootLogin = "no";
     };
   };
+
+  programs.ssh = {
+    askPassword = "${pkgs.kdePackages.ksshaskpass}/bin/ksshaskpass";
+    enableAskPassword = true;
+  };
+
 }

@@ -2,7 +2,7 @@
   config,
   lib,
   pkgs,
-  osConfig ? { },
+  osConfig ? null,
   ...
 }:
 
@@ -17,6 +17,8 @@ in
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
+
+    #askPassword = lib.mkIf hasGui "${pkgs.x11_ssh_askpass}/libexec/x11-ssh-askpass";
 
     settings = lib.mkMerge [
       # 1. Settings ONLY for the specific hostname
@@ -74,5 +76,23 @@ in
         echo "Then rename the generated files to match your Nix configuration file naming."
       fi
     '';
+  };
+
+  # Tells ssh-agent user service to wait for gui and import KDE display variables.
+
+  systemd.user.services.ssh-agent = {
+    Unit = {
+      After = [ "graphical-session.target" ];
+      PartOf = [ "graphical-session.target" ];
+    };
+    Service = {
+      PassEnvironment = [
+        "DISPLAY"
+        "WAYLAND_DISPLAY"
+        "XDG_RUNTIME_DIR"
+        "SSH_ASKPASS"
+        "SSH_ASKPASS_REQUIRE"
+      ];
+    };
   };
 }
