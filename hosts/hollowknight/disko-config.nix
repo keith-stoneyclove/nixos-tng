@@ -10,7 +10,8 @@
           type = "gpt";
           partitions = {
             ESP = {
-              size = "4096M";
+              #size = "4096M";
+              size = "1G";
               type = "EF00";
               content = {
                 type = "filesystem";
