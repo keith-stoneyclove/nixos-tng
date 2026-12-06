@@ -7,7 +7,7 @@
 
   imports = [
     ./git.nix
-    ./ssh.nix
+    ./ssh
     # This isn't working
     #    ./vim.nix
     ./syncthing.nix

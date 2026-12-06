@@ -7,9 +7,13 @@
 }:
 
 let
+
   # Safely reads the NixOS hostname (falls back to empty string if standalone)
   hostName = osConfig.networking.hostName or "";
   isSpecialHost = hostName == "skookum2";
+
+  hasKDE = osConfig != null && (osConfig.services.desktopManager.plasma6.enable or false);
+
 in
 {
   services.ssh-agent.enable = true;
@@ -79,10 +83,10 @@ in
   };
 
   # Tells ssh-agent user service to wait for gui and import KDE display variables.
-
-  systemd.user.services.ssh-agent = {
+  systemd.user.services.ssh-agent = lib.mkIf hasKDE {
     Unit = {
       After = [ "graphical-session.target" ];
+      Requires = [ "graphical-session.target" ];
       PartOf = [ "graphical-session.target" ];
     };
     Service = {
@@ -91,7 +95,9 @@ in
         "WAYLAND_DISPLAY"
         "XDG_RUNTIME_DIR"
         "SSH_ASKPASS"
-        "SSH_ASKPASS_REQUIRE"
+      ];
+      Environment = [
+        "SSH_ASKPASS_REQUIRE=prefer"
       ];
     };
   };
