@@ -34,6 +34,9 @@
 
     x-plymouth.url = "github:x-tech-laboratories/X-Plymouth";
 
+    bootvine.url = "git+https://codeberg.org/wvhulle/bootvine";
+    bootvine.inputs.nixpkgs.follows = "nixpkgs";
+
     # --- Editor / Applications ---
     nvf.url = "github:notashelf/nvf";
     nvf.inputs.nixpkgs.follows = "nixpkgs";
@@ -58,6 +61,7 @@
       impermanence,
       plasma-manager,
       x-plymouth,
+      bootvine,
       my-secrets,
       git-hooks,
       ...
@@ -97,7 +101,8 @@
           ./hosts/skookum2/configuration.nix
           nix-flatpak.nixosModules.nix-flatpak
           nvf.nixosModules.default
-          x-plymouth.nixosModules.default
+          #x-plymouth.nixosModules.default
+          bootvine.nixosModules.default
           sops-nix.nixosModules.sops
           home-manager.nixosModules.home-manager
           {
