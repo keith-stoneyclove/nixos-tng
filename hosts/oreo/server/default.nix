@@ -14,6 +14,7 @@
     ./mealie
     #    ./stirling
     ./ntfy
+    ./radicale
     #    ./n8n
     #    ./dashy
     #    ./ollama

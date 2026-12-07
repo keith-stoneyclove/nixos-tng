@@ -136,11 +136,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796067365,
-        "narHash": "sha256-GMsuhRbsixRg99kZt8tELXirgzTHQw5YYjYPiJDjjvE=",
+        "lastModified": 1796531802,
+        "narHash": "sha256-+nReW9+RcOIYXKHUa+m5IqMbUGK+EZjpd1BUzhmW5b4=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "475da2fb56cd614867ca5609822d0423463df245",
+        "rev": "5c6bfac978daf0f4a5654229381c03e61343229e",
         "type": "github"
       },
       "original": {
@@ -234,11 +234,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796180915,
-        "narHash": "sha256-tdhKZMca8AE4cEOU6Er+Z+Am2E7GG194Qrwvpal4MUA=",
+        "lastModified": 1796606385,
+        "narHash": "sha256-UJWDRE+o8ZqgHTLsclpnrISJyuTBta4cUALs06M35CU=",
         "ref": "refs/heads/main",
-        "rev": "ddd47c897e3ebb1f54625bf05055f053874c4494",
-        "revCount": 5,
+        "rev": "781277147faab010051ca1810d24ab3bd75d9502",
+        "revCount": 8,
         "type": "git",
         "url": "ssh://git@github.com/keith-stoneyclove/nixos-tng-secrets.git"
       },
@@ -268,11 +268,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796139414,
-        "narHash": "sha256-StunNPOxevK93m78TUXd9/29ICxojoQiyM+wOK4g+wo=",
+        "lastModified": 1796585350,
+        "narHash": "sha256-Dk0+iKrFuEIWe8OwbFun2M5pZ5+ddsqcqAa0bO6/alk=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "274a526859231d19c0de183ffb3b97857461b6c8",
+        "rev": "14eac95b1e36fede3d2c7e4f4c659b2ceb5307c1",
         "type": "github"
       },
       "original": {
@@ -328,11 +328,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1796208495,
-        "narHash": "sha256-G8xrdE/SekvMGFcFUBT6yRhWtfuewfq9tCb70HiSy3k=",
+        "lastModified": 1796288735,
+        "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI=",
         "owner": "Nixos",
         "repo": "nixpkgs",
-        "rev": "ddb397fda8b255035d717e1d2b9170f57a8edfc7",
+        "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
         "type": "github"
       },
       "original": {
@@ -424,11 +424,11 @@
     },
     "x-plymouth": {
       "locked": {
-        "lastModified": 1795860278,
-        "narHash": "sha256-uBPPLVDZ0nTvYddRCWSJ5VVBhR93FSyz9IELnWSS6O8=",
+        "lastModified": 1796441918,
+        "narHash": "sha256-Vugedk9vW8LUKWT61aIXsyxx5/WFPcvOBVEid+pqPHo=",
         "owner": "x-tech-laboratories",
         "repo": "X-Plymouth",
-        "rev": "56fbdbf808c4cb1c51b7016489761b6adc525d80",
+        "rev": "3be1dd991b2f30ac6009c30944ebcbdf63791b79",
         "type": "github"
       },
       "original": {
