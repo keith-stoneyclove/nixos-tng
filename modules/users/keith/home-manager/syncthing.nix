@@ -23,7 +23,7 @@
           ];
           path = "~/Music/";
           ignorePatterns = [
-            "00 - Not On Phone/;"
+            "00 - Not On Phone/"
           ];
           #versioning = [
           #  {
