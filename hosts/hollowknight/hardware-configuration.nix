@@ -13,6 +13,35 @@
   boot.kernelModules = [ ];
   boot.extraModulePackages = [ ];
 
+  fileSystems."/" =
+    { device = "/dev/mapper/luks-94347d54-0fdb-4a24-bf54-f133fd1bed40";
+      fsType = "btrfs";
+    };
+
+  boot.initrd.luks.devices."luks-94347d54-0fdb-4a24-bf54-f133fd1bed40".device = "/dev/disk/by-uuid/94347d54-0fdb-4a24-bf54-f133fd1bed40";
+
+  fileSystems."/home" =
+    { device = "/dev/mapper/luks-94347d54-0fdb-4a24-bf54-f133fd1bed40";
+      fsType = "btrfs";
+      options = [ "subvol=home" ];
+    };
+
+  fileSystems."/nix" =
+    { device = "/dev/mapper/luks-94347d54-0fdb-4a24-bf54-f133fd1bed40";
+      fsType = "btrfs";
+      options = [ "subvol=nix" ];
+    };
+
+  fileSystems."/boot" =
+    { device = "/dev/disk/by-uuid/A299-9B17";
+      fsType = "vfat";
+      options = [ "fmask=0077" "dmask=0077" ];
+    };
+
+  swapDevices =
+    [ { device = "/dev/mapper/luks-d88fe0c6-5935-461d-9f62-eb97b3b45b37"; }
+    ];
+
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }

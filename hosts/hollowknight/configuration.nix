@@ -40,46 +40,51 @@
     "${inputs.self}/apps/zip"
   ];
 
-  nixpkgs.config.allowUnfree = true;
-
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  boot.initrd.luks.devices."luks-d88fe0c6-5935-461d-9f62-eb97b3b45b37".device =
+    "/dev/disk/by-uuid/d88fe0c6-5935-461d-9f62-eb97b3b45b37";
   networking.hostName = "hollowknight"; # Define your hostname.
 
   x-plymouth = {
     variant = "dark";
   };
 
-  # Configure network connections interactively with nmcli or nmtui.
+  # Enable networking
   networking.networkmanager.enable = true;
 
-  #   useXkbConfig = true; # use xkb.options in tty.
-  # };
+  # Enable the X11 windowing system.
+  # You can disable this if you're only using the Wayland session.
+  services.xserver.enable = true;
 
   # Configure keymap in X11
-  # services.xserver.xkb.layout = "us";
-  # services.xserver.xkb.options = "eurosign:e,caps:escape";
+  services.xserver.xkb = {
+    layout = "us";
+    variant = "";
+  };
 
-  # Enable sound.
-  # services.pulseaudio.enable = true;
-  # OR
-  # services.pipewire = {
-  #   enable = true;
-  #   pulse.enable = true;
-  # };
+  # Enable sound with pipewire.
+  services.pulseaudio.enable = false;
+  security.rtkit.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+    # If you want to use JACK applications, uncomment this
+    # jack.enable = true;
+  };
 
+  # Enable touchpad support (enabled default in most desktopManager).
+  # services.libinput.enable = true;
+
+  # Install firefox.
   programs.firefox.enable = true;
 
-  # List packages installed in system profile.
-  # You can use https://search.nixos.org/ to find more packages (and options).
-  environment.systemPackages = with pkgs; [
-    vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-    wget
-    git
-    yubikey-manager
-  ];
+  # Allow unfree packages
+  nixpkgs.config.allowUnfree = true;
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
@@ -88,6 +93,11 @@
   #   enable = true;
   #   enableSSHSupport = true;
   # };
+
+  # List services that you want to enable:
+
+  # Enable the OpenSSH daemon.
+  services.openssh.enable = true;
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
@@ -119,14 +129,4 @@
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
   system.stateVersion = "26.11"; # Did you read the comment?
 
-  #  sops = {
-  #  defaultSopsFile = ../../secrets/secrets.yaml;
-  #  defaultSopsFormat = "yaml";
-
-  #  age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
-
-  #  secrets = {
-  #    api_key = { };
-  #  };
-  #};
 }
