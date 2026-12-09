@@ -54,6 +54,9 @@
 
   networking.hostName = "skookum2"; # Define your hostname.
 
+  # AI told me this would make my computer boot faster.
+  systemd.services.NetworkManager-wait-online.enable = false;
+
   #x-plymouth = {
   #  variant = "dark";
   #};
