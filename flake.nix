@@ -118,8 +118,8 @@
         system = "x86_64-linux";
         specialArgs = { inherit inputs; };
         modules = [
-          disko.nixosModules.disko
-          ./hosts/hollowknight/disko-config.nix
+          #disko.nixosModules.disko
+          #./hosts/hollowknight/disko-config.nix
           ./hosts/hollowknight/configuration.nix
           nix-flatpak.nixosModules.nix-flatpak
           nvf.nixosModules.default
