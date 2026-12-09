@@ -2,8 +2,13 @@
   inputs,
   config,
   pkgs,
+  lib,
   ...
 }:
+
+let
+  hasDesktopEnv = lib.any (de: de.enable or false) (lib.attrValues config.services.desktopManager);
+in
 
 {
   imports = [
@@ -38,6 +43,15 @@
       "libvirtd"
       "incus-admin"
     ];
+
+    packages =
+      with pkgs;
+      [
+      ]
+      ++ lib.optionals hasDesktopEnv [
+        protonmail-bridge-gui
+      ];
+
   };
 
 }
