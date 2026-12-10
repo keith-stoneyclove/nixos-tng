@@ -28,8 +28,8 @@
     "${inputs.self}/apps/flakes-enable"
     "${inputs.self}/apps/flatpak"
     "${inputs.self}/apps/flatpak/flatseal.nix"
-#    "${inputs.self}/apps/flatpak/yubico_authenicator.nix"
-    "${inputs.self}/apps/gaming"
+    # "${inputs.self}/apps/flatpak/yubico_authenicator.nix"
+    # "${inputs.self}/apps/gaming"
     "${inputs.self}/apps/git"
     "${inputs.self}/apps/libreoffice"
     "${inputs.self}/apps/security"
@@ -44,8 +44,6 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  boot.initrd.luks.devices."luks-d88fe0c6-5935-461d-9f62-eb97b3b45b37".device =
-    "/dev/disk/by-uuid/d88fe0c6-5935-461d-9f62-eb97b3b45b37";
   networking.hostName = "hollowknight"; # Define your hostname.
 
   x-plymouth = {
