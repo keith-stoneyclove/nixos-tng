@@ -20,6 +20,7 @@
     extraGroups = [
       "networkmanager"
       "video"
+      "wheel"
     ];
 
     #    openssh.authorizedKeys.keys = [
