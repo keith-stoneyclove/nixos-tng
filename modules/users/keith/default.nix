@@ -49,7 +49,7 @@ in
       [
       ]
       ++ lib.optionals hasDesktopEnv [
-        protonmail-bridge-gui
+        #protonmail-bridge-gui
       ];
 
   };
