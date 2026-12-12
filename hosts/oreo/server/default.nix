@@ -15,6 +15,7 @@
     #    ./stirling
     ./ntfy
     ./radicale
+    ./proton-mail
     #    ./n8n
     #    ./dashy
     #    ./ollama
