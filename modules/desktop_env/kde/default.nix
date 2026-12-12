@@ -1,11 +1,16 @@
-{ config, pkgs, libs, ... }:
+{
+  config,
+  pkgs,
+  libs,
+  ...
+}:
 
 {
 
   imports = [
-#    ./x11.nix
-#    ./printer.nix
-#    ./scanner.nix
+    #    ./x11.nix
+    #    ./printer.nix
+    #    ./scanner.nix
     ./plasma_apps.nix
     ./qt_pkgs.nix
     ../bluetooth.nix
@@ -20,7 +25,7 @@
 
   programs.kdeconnect.enable = true;
 
-#  programs.firefox.nativeMessagingHosts.packages = [ pkgs.plasma6Packages.plasma-browser-integration ];
+  #  programs.firefox.nativeMessagingHosts.packages = [ pkgs.plasma6Packages.plasma-browser-integration ];
 
   programs.firefox = {
     preferences = {

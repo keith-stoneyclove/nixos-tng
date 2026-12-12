@@ -18,7 +18,6 @@
     kolourpaint
     ksystemlog
     sddm-kcm
-    kleopatra
     kdenetwork-filesharing
     filelight
     sweeper
@@ -31,7 +30,6 @@
     kdeconnect-kde
     kate
     keysmith
-    ktorrent
     kdenlive
     okular
     kdenetwork-filesharing

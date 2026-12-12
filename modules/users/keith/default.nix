@@ -50,6 +50,14 @@ in
       ]
       ++ lib.optionals hasDesktopEnv [
         #protonmail-bridge-gui
+        kdePackages.falkon
+        kdiff3
+        kdePackages.kleopatra
+        kdePackages.ktorrent
+
+        # Used for Kate to index files.
+        ctags
+        dbus
       ];
 
   };
