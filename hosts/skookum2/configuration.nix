@@ -29,9 +29,12 @@
     "${inputs.self}/apps/cad"
     "${inputs.self}/apps/fish"
     "${inputs.self}/apps/flakes-enable"
+
     "${inputs.self}/apps/flatpak"
     "${inputs.self}/apps/flatpak/flatseal.nix"
     "${inputs.self}/apps/flatpak/musa_cad.nix"
+    # "${inputs.self}/apps/flatpak/steam.nix"
+
     "${inputs.self}/apps/flatpak/yubico_authenicator.nix"
     "${inputs.self}/apps/gaming"
     "${inputs.self}/apps/git"
