@@ -128,6 +128,21 @@
         ];
       };
 
+      # --- hornet ---------
+      nixosConfigurations.hornet = nixpkgs.lib.nixosSyste {
+        system = "x86_64-linux";
+        specialArgs = { inherit inputs; };
+        modules = [
+          #disko.nixosModules.disko
+          #./hosts/hornet/disko-config.nix
+          ./hosts/hornet/configuration.nix
+          nix-flatpak.nixosModules.nix-flatpak
+          nvf.nixosModules.default
+          x-plymouth.nixosModules.default
+          sops-nix.nixosModules.sops
+        ];
+      };
+
       ## === Servers =============
 
       # --- Oreo -----------------

@@ -29,8 +29,8 @@
     packages = with pkgs; [
       zoom-us
       discord
-      microsoft-edge
       google-chrome
+      kdePackages.kcalc
     ];
   };
 

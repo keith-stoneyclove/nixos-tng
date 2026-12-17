@@ -58,6 +58,8 @@ in
         # Used for Kate to index files.
         ctags
         dbus
+
+        galculator
       ];
 
   };

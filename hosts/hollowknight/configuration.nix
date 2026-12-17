@@ -23,6 +23,7 @@
 
     "${inputs.self}/modules/users/keith"
     "${inputs.self}/modules/users/liz"
+    "${inputs.self}/modules/liz-workstation"
 
     "${inputs.self}/apps/fish"
     "${inputs.self}/apps/flakes-enable"
